@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ERP Report Panel - Live Demo</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #f4f6f9;
+            padding: 10px;
+            font-size: 13px;
+        }
+
+        /* Container for horizontal scroll on mobile */
+        .erp-container {
+            min-width: 1100px; /* Forces desktop-style layout for crisp ERP feel */
+            background: #fff;
+            border: 1px solid #ccc;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        /* Banner Messages */
+        .banner {
+            background-color: #fff9c4;
+            color: #333;
+            padding: 8px 12px;
+            font-size: 12px;
+            border-bottom: 1px solid #f0e68c;
+        }
+
+        /* Tabs Section */
+        .tabs-container {
+            display: flex;
+            background-color: #a0c4ff;
+            padding-top: 5px;
+            padding-left: 5px;
+        }
+
+        .tab {
+            background-color: #cfe2ff;
+            padding: 6px 14px;
+            border-top-left-radius: 4px;
+            border-top-right-radius: 4px;
+            margin-right: 3px;
+            font-size: 12px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border: 1px solid #90b4ee;
+            border-bottom: none;
+            color: #1e3a8a;
+        }
+
+        .tab.active {
+            background-color: #fff;
+            font-weight: bold;
+            border-bottom: 1px solid #fff;
+            margin-bottom: -1px;
+            z-index: 1;
+            color: #000;
+        }
+
+        .tab .close-tab {
+            font-size: 10px;
+            color: #888;
+        }
+
+        /* Filters Panel */
+        .filters-panel {
+            background-color: #e8f0fe;
+            padding: 12px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+            align-items: center;
+            border-bottom: 1px solid #cbd5e1;
+        }
+
+        .filter-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .date-inputs {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .date-row {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        label {
+            font-weight: bold;
+            color: #334155;
+        }
+
+        input[type="date"], select {
+            padding: 3px 6px;
+            border: 1px solid #cbd5e1;
+            border-radius: 3px;
+            font-size: 12px;
+            background: #fff;
+        }
+
+        .radio-grid {
+            display: grid;
+            grid-template-columns: auto auto auto;
+            gap: 6px 15px;
+        }
+
+        .radio-item {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        /* Group Row Header */
+        .group-row-header {
+            background-color: #c8e6c9;
+            color: #2e7d32;
+            padding: 6px 12px;
+            font-weight: bold;
+            border-bottom: 1px solid #a5d6a7;
+        }
+
+        /* Table Styling */
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            background: #fff;
+        }
+
+        th, td {
+            border: 1px solid #b0c4de;
+            padding: 6px 8px;
+            font-size: 12px;
+        }
+
+        th {
+            background-color: #9ec5fe;
+            color: #000;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        th .sigma {
+            color: #d9383a;
+            margin-left: 2px;
+            font-weight: bold;
+        }
+
+        .red-text {
+            color: #d9383a;
+        }
+
+        /* Filter Row style */
+        .filter-row {
+            background-color: #f8fafc;
+        }
+
+        .filter-row input[type="text"] {
+            width: 100%;
+            padding: 3px;
+            border: 1px solid #cbd5e1;
+            border-radius: 2px;
+            box-sizing: border-box;
+            font-size: 11px;
+        }
+
+        /* Zebra Striping for Real Feel */
+        tr.data-row:nth-child(even) {
+            background-color: #fdfdfd;
+        }
+        tr.data-row:hover {
+            background-color: #f1f5f9;
+        }
+
+        /* Footer / Total Row */
+        .total-row {
+            background-color: #e2e8f0;
+            font-weight: bold;
+            border-top: 2px solid #94a3b8;
+        }
+
+        .text-right {
+            text-align: right;
+        }
+        
+        .text-center {
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<div style="overflow-x: auto; width: 100%;">
+    <div class="erp-container">
+        
+        <div class="banner">
+            This is a desktop-style dummy HTML panel for developer reference. On phone, open in landscape or allow horizontal scroll.
+        </div>
+        <div class="banner" style="background-color: #fffde7; border-bottom: 1px solid #cbd5e1;">
+            Dummy HTML layout only. Developer should retain this desktop ERP-style report panel while wiring live ERP data.
+        </div>
+
+        <div class="tabs-container">
+            <div class="tab active">Collection Status <span class="close-tab">✕</span></div>
+            <div class="tab">Sale Vs Expense Report <span class="close-tab">✕</span></div>
+            <div class="tab">Sales Dashboard <span class="close-tab">✕</span></div>
+        </div>
+
+        <div class="filters-panel">
+            <div class="filter-group date-inputs">
+                <div class="date-row">
+                    <label style="width: 45px;">Date</label>
+                    <label>From :</label>
+                    <input type="date" id="fromDate" value="2026-04-01">
+                    <label>To :</label>
+                    <input type="radio" name="viewType" checked> <span style="font-size:11px;">Detailed</span>
+                    <input type="radio" name="viewType"> <span style="font-size:11px;">Monthly</span>
+                    <input type="radio" name="viewType"> <span style="font-size:11px;">Daily</span>
+                </div>
+                <div class="date-row">
+                    <span style="width: 45px;"></span>
+                    <input type="date" id="toDate" value="2026-07-06">
+                    <input type="radio" name="viewType"> <span style="font-size:11px;">Summary</span>
+                </div>
+            </div>
+
+            <div class="filter-group">
+                <label style="vertical-align: top; margin-right: 5px;">Group</label>
+                <div class="radio-grid">
+                    <div class="radio-item"><input type="radio" name="groupFilter"><span style="font-size:11px;">Customer</span></div>
+                    <div class="radio-item"><input type="radio" name="groupFilter" checked><span style="font-size:11px;">State</span></div>
+                    <div class="radio-item"><input type="radio" name="groupFilter"><span style="font-size:11px;">Sales Person</span></div>
+                    <div class="radio-item"><input type="radio" name="groupFilter"><span style="font-size:11px;">City</span></div>
+                    <div class="radio-item"><input type="radio" name="groupFilter"><span style="font-size:11px;">Region</span></div>
+                </div>
+            </div>
+
+            <div class="filter-group" style="margin-left: auto; display: flex; flex-direction: column; align-items: flex-start; gap: 5px;">
+                <div>
+                    <label>Division</label>
+                    <select id="divisionSelect">
+                        <option>MAIN STORE UNIT</option>
+                        <option>WAREHOUSE SECTION B</option>
+                        <option>REGIONAL HUB NORTH</option>
+                    </select>
+                </div>
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <span style="font-size:11px;"><input type="radio" name="ledgerOpt"> Bank details</span>
+                    <span style="font-size:11px;"><input type="radio" name="ledgerOpt" checked> Ledger</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="group-row-header">
+            Group Row
+        </div>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th class="red-text">V Date <span class="sigma">Σ</span></th>
+                        <th class="red-text">VNo <span class="sigma">Σ</span></th>
+                        <th class="red-text">Account Name <span class="sigma">Σ</span></th>
+                        <th class="red-text">City <span class="sigma">Σ</span></th>
+                        <th class="red-text">State <span class="sigma">Σ</span></th>
+                        <th class="red-text">Region <span class="sigma">Σ</span></th>
+                        <th class="red-text">Sales Person <span class="sigma">Σ</span></th>
+                        <th class="red-text" style="text-align: right;">Collection Amount <span class="sigma">Σ</span></th>
+                        <th class="red-text" style="text-align: right;">Balance As On <span class="red-text" id="balanceDateHeader">06/07/2026</span> <span class="sigma">Σ</span></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="filter-row">
+                        <td><input type="checkbox" id="filterRowCheck" checked> Filter Row</td>
+                        <td><input type="text" id="searchVNo" placeholder="🔍 VNo..." onkeyup="filterReportData()"></td>
+                        <td><input type="text" id="searchAccount" placeholder="🔍 Account..." onkeyup="filterReportData()"></td>
+                        <td><input type="text" id="searchCity" placeholder="🔍 City..." onkeyup="filterReportData()"></td>
+                        <td><input type="text" id="searchState" placeholder="🔍 State..." onkeyup="filterReportData()"></td>
+                        <td><input type="text" id="searchRegion" placeholder="🔍 Region..." onkeyup="filterReportData()"></td>
+                        <td><input type="text" id="searchSalesPerson" placeholder="🔍 Person..." onkeyup="filterReportData()"></td>
+                        <td><input type="text" disabled style="background:#e2e8f0; cursor:not-allowed;"></td>
+                        <td><input type="text" disabled style="background:#e2e8f0; cursor:not-allowed;"></td>
+                    </tr>
+
+                    <tbody id="reportDataRows">
+                        </tbody>
+
+                    <tr class="total-row">
+                        <td colspan="7" class="text-right" style="padding-right: 15px;">Total / Summary:</td>
+                        <td class="text-right" id="totalCollection" style="color: #1e3a8a;">0.00</td>
+                        <td class="text-right" id="totalBalance" style="color: #b91c1c;">0.00</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+</div>
+
+<script>
+    // 1. Highly Realistic Indian ERP Demo Data Dataset
+    const realisticDataset = [
+        { vDate: "02/04/2026", vNo: "26-27/G-0012", accountName: "Karan Electronics Pvt Ltd", city: "Rohtak", state: "Haryana", region: "North", salesPerson: "Rajesh Kumar", collectionAmount: 45000.00, balance: 12500.00 },
+        { vDate: "05/04/2026", vNo: "26-27/R-0481", accountName: "Sharma Agro Agencies", city: "Ambala", state: "Haryana", region: "North", salesPerson: "Amit Sharma", collectionAmount: 128000.00, balance: 0.00 },
+        { vDate: "12/04/2026", vNo: "26-27/G-0095", accountName: "Balaji Trading Company", city: "Jaipur", state: "Rajasthan", region: "West", salesPerson: "Vikram Rathore", collectionAmount: 0.00, balance: 67400.00 },
+        { vDate: "28/04/2026", vNo: "26-27/G-0112", accountName: "Verma Logistics & Retail", city: "Gurugram", state: "Haryana", region: "North", salesPerson: "Amit Sharma", collectionAmount: 95000.00, balance: 18000.00 },
+        { vDate: "15/05/2026", vNo: "26-27/R-0912", accountName: "Elite Infotech Solutions", city: "Noida", state: "Uttar Pradesh", region: "North", salesPerson: "Sanjay Mishra", collectionAmount: 32000.00, balance: 5500.00 },
+        { vDate: "22/05/2026", vNo: "26-27/G-0314", accountName: "Gupta Provision Store", city: "Delhi", state: "Delhi", region: "North", salesPerson: "Rajesh Kumar", collectionAmount: 15500.00, balance: 0.00 },
+        { vDate: "08/06/2026", vNo: "26-27/R-1102", accountName: "Tirupati Enterprises", city: "Hisar", state: "Haryana", region: "North", salesPerson: "Amit Sharma", collectionAmount: 62000.00, balance: 43000.00 },
+        { vDate: "29/06/2026", vNo: "26-27/G-0521", accountName: "Singhania Global Fabrics", city: "Ahmedabad", state: "Gujarat", region: "West", salesPerson: "Deepak Patel", collectionAmount: 210000.00, balance: 115000.00 }
+    ];
+
+    // 2. Function to Render Table Rows and Recalculate Totals
+    function renderTableData(dataList) {
+        const tableBody = document.getElementById("reportDataRows");
+        tableBody.innerHTML = ""; 
+
+        let totalCollection = 0;
+        let totalBalance = 0;
+
+        if(dataList.length === 0) {
+            tableBody.innerHTML = `<tr><td colspan="9" style="text-align:center; color:#94a3b8; padding: 20px;">No matching records found (Refine Filter Row inputs)</td></tr>`;
+            document.getElementById("totalCollection").innerText = "0.00";
+            document.getElementById("totalBalance").innerText = "0.00";
+            return;
+        }
+
+        dataList.forEach(item => {
+            totalCollection += item.collectionAmount;
+            totalBalance += item.balance;
+
+            const row = `
+                <tr class="data-row">
+                    <td>${item.vDate}</td>
+                    <td><strong>${item.vNo}</strong></td>
+                    <td>${item.accountName}</td>
+                    <td>${item.city}</td>
+                    <td>${item.state}</td>
+                    <td>${item.region}</td>
+                    <td>${item.salesPerson}</td>
+                    <td class="text-right" style="font-weight:500;">${item.collectionAmount.toLocaleString('en-IN', {minimumFractionDigits: 2, maximumFractionDigits: 2})}</td>
+                    <td class="text-right" style="font-weight:500; color: ${item.balance > 0 ? '#b91c1c' : '#000'}">${item.balance.toLocaleString('en-IN', {minimumFractionDigits: 2, maximumFractionDigits: 2})}</td>
+                </tr>
+            `;
+            tableBody.insertAdjacentHTML('beforeend', row);
+        });
+
+        // Updating Totals dynamically with Indian standard format (Comma separation)
+        document.getElementById("totalCollection").innerText = totalCollection.toLocaleString('en-IN', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+        document.getElementById("totalBalance").innerText = totalBalance.toLocaleString('en-IN', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+    }
+
+    // 3. Live Client-Side Filtering to simulate "Real Feel" interaction
+    function filterReportData() {
+        const vNoQuery = document.getElementById("searchVNo").value.toLowerCase();
+        const accountQuery = document.getElementById("searchAccount").value.toLowerCase();
+        const cityQuery = document.getElementById("searchCity").value.toLowerCase();
+        const stateQuery = document.getElementById("searchState").value.toLowerCase();
+        const regionQuery = document.getElementById("searchRegion").value.toLowerCase();
+        const salesPersonQuery = document.getElementById("searchSalesPerson").value.toLowerCase();
+
+        const filteredData = realisticDataset.filter(item => {
+            return item.vNo.toLowerCase().includes(vNoQuery) &&
+                   item.accountName.toLowerCase().includes(accountQuery) &&
+                   item.city.toLowerCase().includes(cityQuery) &&
+                   item.state.toLowerCase().includes(stateQuery) &&
+                   item.region.toLowerCase().includes(regionQuery) &&
+                   item.salesPerson.toLowerCase().includes(salesPersonQuery);
+        });
+
+        renderTableData(filteredData);
+    }
+
+    // Initial Load
+    window.addEventListener('DOMContentLoaded', () => {
+        renderTableData(realisticDataset);
+    });
+
+    // ===================================================
+    // FUTURE HOOK FOR DEVELOPER (API WIRE-UP)
+    // ===================================================
+    async function fetchLiveERPData() {
+        // Jab real connection karna ho:
+        // 1. Api call karein: const res = await fetch('your_endpoint'); const data = await res.json();
+        // 2. Bas 'realisticDataset' array ko override karke renderTableData(data) call kar dein.
+    }
+</script>
+
+</body>
+</html>
